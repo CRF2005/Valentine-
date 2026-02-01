@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Chloé 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+h1 { color: #e63946; }
+
+.buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 80px;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #adb5bd;
+  color: white;
+  position: absolute;
+  left: 220px;
+}
+
+/* 💖 Hearts */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* 🎆 Fireworks */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(15); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>💖 Chloé 💖</h1>
+  <p>Voudrais-tu être ma Valentine,<br><strong>mon amour d’amour ?</strong></p>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Oui 💘</button>
+    <button id="no">Non ❌</button>
+  </div>
+</div>
+
+<script>
+/* ❌ Bouton Non impossible */
+const noButton = document.getElementById("no");
+noButton.addEventListener("mouseover", () => {
+  noButton.style.left = Math.random() * 250 + "px";
+});
+
+/* 💖 Hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+
+/* 🎆 Fireworks */
+function firework() {
+  const fw = document.createElement("div");
+  fw.className = "firework";
+  fw.style.left = Math.random() * 100 + "vw";
+  fw.style.top = Math.random() * 100 + "vh";
+  fw.style.background = `hsl(${Math.random()*360},100%,60%)`;
+  document.body.appendChild(fw);
+  setTimeout(() => fw.remove(), 1000);
+}
+
+/* ✅ YES */
+function yesClick() {
+  // 📱 vibration
+  if (navigator.vibrate) {
+    navigator.vibrate([200,100,200,100,400]);
+  }
+
+  // 🎵 musique
+  document.getElementById("music").play();
+
+  // 💖 animations
+  setInterval(createHeart, 200);
+  setInterval(firework, 300);
+
+  // 🧸 message secret
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+      font-family:Arial;
+      text-align:center;
+    ">
+      <h1 style="color:#e63946;">💖 C’EST UN OUI 💖</h1>
+      <p style="font-size:20px; max-width:400px;">
+        Chloé,<br><br>
+        ce message est caché pour une raison…<br>
+        parce que mon amour pour toi est unique 💫<br><br>
+        Je t’aime plus que tout 🥰
+      </p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
